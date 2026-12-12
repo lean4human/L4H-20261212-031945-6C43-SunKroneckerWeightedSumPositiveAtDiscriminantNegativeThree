@@ -24,6 +24,30 @@
           "value": "每项的符号由该整数与其素因子总数之差的奇偶性确定。这一猜想要确定，加上二次特征权重后，求和是否从指定阈值起一直严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "The starting cutoff is included. A noninteger cutoff has the same terms as its floor. The index one has zero prime factors and character value one. Multiples of three have character value zero.",
+        "correspondence": {
+          "conclusion": "The resulting integer sum is strictly greater than zero at every admissible cutoff.",
+          "correspondence": "The natural-number floor agrees with the ordinary floor on the cutoff domain. The prime factor count is at most the index, so the natural subtraction in the exponent computes the stated difference exactly. The three residues give the character on all positive denominators.",
+          "definitions": "The prime factor count includes multiplicity and is zero at one. The summand is the sign from the index minus that count times the Kronecker character of discriminant negative three.",
+          "hypotheses": "The real cutoff is at least four hundred six thousand seven hundred fifty-nine. The positive integer summation index ranges from one through the floor of the cutoff, inclusively.",
+          "reviewer": "site-review-yoUSjiWvwbiL_kiRT318pX6dCrYxqTvL51GSxWMpt7o",
+          "scope": "The formalization covers the entire negative-three subquestion and its prescribed cutoff. The paper lists separate assertions for seven other discriminants.",
+          "source_statement": "Sun’s On a Pair of Zeta Functions, thirteenth arXiv version, page nine, Conjecture One dot Three, asserts strict positivity at every real cutoff from four hundred six thousand seven hundred fifty-nine for discriminant negative three."
+        },
+        "dependencies": "The target imports Mathlib and uses its integer arithmetic, natural-number floor, finite interval and prime factor count. The modulo-three character is defined directly in the target.",
+        "domains": "The cutoff is real, the summation index and exponent are natural numbers, and each character value, summand and total is an integer.",
+        "evidence": {
+          "audit_sha256": "e4e9cbe0d024e12d30c8c279b0965a3c75fdd59687406973797428a9ac09c01d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e2df269dbcfb1e4370f19bd516f2d8128c82b64852e253ba60ccfea53d95b9f"
+        },
+        "nonvacuity": "The starting cutoff itself satisfies the real cutoff guard. The range is nonempty throughout the admitted domain and contains the index one.",
+        "preparer": "site-publication-9e556f61c213a183ede5b8b0826d49813e80b08a",
+        "reviewer": "site-review-yoUSjiWvwbiL_kiRT318pX6dCrYxqTvL51GSxWMpt7o",
+        "source_sha256": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370",
+        "target_digest": "9562230f910da7fa725a09e2d080120b66b016e71af0c2991143622dd89046b8"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "9e556f61c213a183ede5b8b0826d49813e80b08a",
         "sha256": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9562230f910da7fa725a09e2d080120b66b016e71af0c2991143622dd89046b8"
     }
   }

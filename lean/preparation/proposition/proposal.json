@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "(-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\n$$\n\\chi_{-3}(n)=\\left(\\frac{-3}{n}\\right)\n=\\begin{cases}\n0 & n\\equiv 0\\pmod 3,\\\\\n1 & n\\equiv 1\\pmod 3,\\\\\n-1 & n\\equiv 2\\pmod 3.\n\\end{cases}\n$$",
+      "id": "kronecker-character",
+      "lean_fragment": "let chi : ℕ → ℤ := fun n =>\n    if n % 3 = 0 then 0 else if n % 3 = 1 then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff is real with $x\\ge 406759$, and the sum is over positive integers $n\\le x$.",
+      "id": "summation-domain",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{-3}(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-1)^{n-\\Omega(n)}\\chi_{-3}(n).",
+      "id": "weighted-summand",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chi n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that every real $x\\ge 406759$ satisfies",
+      "id": "inclusive-real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (406759 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$S_{-3}(x)>0.$$",
+      "id": "strict-positivity",
+      "lean_fragment": "(0 : ℤ) < Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e556f61c213a183ede5b8b0826d49813e80b08a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the character through the three residue classes modulo three and tests strict positivity at each real cutoff by summing through its integer part. Each sign uses the parity of the index minus its prime factor count with multiplicity.",
+      "credit": "Zhi-Wei Sun proposed this strict positivity clause in On a Pair of Zeta Functions. It appears in the third conjecture of the first section on page nine of the thirteenth arXiv version.",
+      "motivation": "Sun’s computations led him to ask whether the signed prime factor sum, weighted by the Kronecker character of discriminant negative three, stays strictly positive from the cutoff of four hundred six thousand seven hundred fifty-nine onward.",
+      "statement": "For each positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. Write $\\chi_{-3}(n)$ for the Kronecker symbol with numerator $-3$ and denominator $n$. For real $x\\ge 406759$, define\n\n$$\nS_{-3}(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-1)^{n-\\Omega(n)}\\chi_{-3}(n).\n$$\n\nProve or disprove that every real $x\\ge 406759$ satisfies\n\n$$S_{-3}(x)>0.$$",
+      "title": "Sun’s positivity conjecture for the Kronecker-weighted sum at discriminant negative three"
+    },
+    "zh": {
+      "contribution": "Lean 命题用模三的三个余数类表示克罗内克特征，求和截至实数截点的整数部分，并要求总和严格为正。每一项的符号由指标与按重数计的素因子总数之差的奇偶性确定。",
+      "credit": "孙智伟在《一对泽塔函数》中提出这一严格正性猜想。原文见 arXiv 第十三版第九页，第一节第三条猜想中判别式负三的子问。",
+      "motivation": "孙智伟根据计算提出这一项猜想，询问用判别式负三的克罗内克特征加权后，按素因子总数确定符号的求和，是否自四十万六千七百五十九起始终严格为正。",
+      "statement": "对每个正整数 $n$，记其素因子总数为 $\\Omega(n)$，按重数计，并约定 $\\Omega(1)=0$。记 $\\chi_{-3}(n)$ 为分子为 $-3$、分母为 $n$ 的克罗内克符号。对实数 $x\\ge 406759$，定义\n\n$$\nS_{-3}(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}(-1)^{n-\\Omega(n)}\\chi_{-3}(n).\n$$\n\n证明或否证对每个实数 $x\\ge 406759$ 都有\n\n$$S_{-3}(x)>0.$$",
+      "title": "孙智伟关于判别式负三的克罗内克符号加权和严格为正的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031945-6C43-SunKroneckerWeightedSumPositiveAtDiscriminantNegativeThree",
+  "review_scope": {
+    "boundary_cases": "The starting cutoff is included. A noninteger cutoff has the same terms as its floor. The index one has zero prime factors and character value one. Multiples of three have character value zero.",
+    "correspondence": {
+      "conclusion": "The resulting integer sum is strictly greater than zero at every admissible cutoff.",
+      "correspondence": "The natural-number floor agrees with the ordinary floor on the cutoff domain. The prime factor count is at most the index, so the natural subtraction in the exponent computes the stated difference exactly. The three residues give the character on all positive denominators.",
+      "definitions": "The prime factor count includes multiplicity and is zero at one. The summand is the sign from the index minus that count times the Kronecker character of discriminant negative three.",
+      "hypotheses": "The real cutoff is at least four hundred six thousand seven hundred fifty-nine. The positive integer summation index ranges from one through the floor of the cutoff, inclusively.",
+      "reviewer": "site-review-yoUSjiWvwbiL_kiRT318pX6dCrYxqTvL51GSxWMpt7o",
+      "scope": "The formalization covers the entire negative-three subquestion and its prescribed cutoff. The paper lists separate assertions for seven other discriminants.",
+      "source_statement": "Sun’s On a Pair of Zeta Functions, thirteenth arXiv version, page nine, Conjecture One dot Three, asserts strict positivity at every real cutoff from four hundred six thousand seven hundred fifty-nine for discriminant negative three."
+    },
+    "dependencies": "The target imports Mathlib and uses its integer arithmetic, natural-number floor, finite interval and prime factor count. The modulo-three character is defined directly in the target.",
+    "domains": "The cutoff is real, the summation index and exponent are natural numbers, and each character value, summand and total is an integer.",
+    "nonvacuity": "The starting cutoff itself satisfies the real cutoff guard. The range is nonempty throughout the admitted domain and contains the index one.",
+    "preparer": "site-publication-9e556f61c213a183ede5b8b0826d49813e80b08a",
+    "reviewer": "site-review-yoUSjiWvwbiL_kiRT318pX6dCrYxqTvL51GSxWMpt7o",
+    "source_sha256": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370",
+    "target_digest": "9562230f910da7fa725a09e2d080120b66b016e71af0c2991143622dd89046b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine of the thirteenth arXiv version, Conjecture One dot Three, the strict positivity clause for discriminant negative three.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this clause and described the conjecture as based on computation.\n孙智伟提出这一项，并说明该猜想来自计算。",
+    "revision": "9e556f61c213a183ede5b8b0826d49813e80b08a",
+    "sha256": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370"
+  },
+  "source_digest": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370",
+  "sources": {
+    "README.md": {
+      "sha256": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let chi : ℕ → ℤ := fun n =>\n    if n % 3 = 0 then 0 else if n % 3 = 1 then 1 else -1\n  ∀ x : ℝ, (406759 : ℝ) ≤ x →\n    (0 : ℤ) < Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chi n)\n",
+    "state": "preparing",
+    "target_digest": "9562230f910da7fa725a09e2d080120b66b016e71af0c2991143622dd89046b8"
+  },
+  "target_id": "proposition"
+}

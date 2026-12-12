@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty factorization of one gives count zero and exponent one.",
+      "clause": "prime-factor-count",
+      "conclusion": "Natural subtraction computes the ordinary nonnegative difference between the index and its factor count. Raising minus one to that exponent gives the specified sign.",
+      "definitions": "ArithmeticFunction.cardFactors counts prime factors with multiplicity, as in the paper’s definition of uppercase Omega.",
+      "dependencies": "The Lean factor count is supplied by Mathlib. The sign is an integer power with a natural exponent.",
+      "hypotheses": "The interval starts at one. For a positive integer with k prime factors counted with multiplicity, its value is at least two to the power k and hence at least k.",
+      "nonvacuity": "The index one is present for every admitted cutoff. Factor multiplicities apply to the other positive indices as well.",
+      "quantifiers": "The factor count is interpreted for every positive integer index in the sum.",
+      "scope_and_credit": "Sun defines the factor count on pages one and two and uses it in the weight in the conjecture on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three and its multiples the symbol is zero. At two it is negative one by the rule at the prime two. At one it is one.",
+      "clause": "kronecker-character",
+      "conclusion": "The residue classes zero, one and two give integer weights zero, positive one and negative one in both descriptions.",
+      "definitions": "Quadratic reciprocity identifies the symbol with numerator negative three with the quadratic character modulo three at odd primes other than three. The values at two and three agree, and multiplicativity extends the identity to positive denominators.",
+      "dependencies": "Natural-number remainder and integer constants implement the character. The correspondence uses quadratic reciprocity and multiplicativity for positive denominators.",
+      "hypotheses": "The numerator is fixed at negative three, which is one modulo four, and every denominator in the sum is positive.",
+      "nonvacuity": "The range at the starting cutoff already contains one, two and three, so each residue class is represented.",
+      "quantifiers": "The character identity applies to every positive integer denominator appearing in the finite sum.",
+      "scope_and_credit": "Sun’s definition of the general Kronecker weight appears in Conjecture One dot Three. The periodic formula specializes it to this subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer cutoff the endpoint is included. Between consecutive integers the index set stays the same as at the lower integer.",
+      "clause": "summation-domain",
+      "conclusion": "A positive integer is at most the real cutoff exactly when it lies in the indicated closed natural interval.",
+      "definitions": "The finite closed interval of natural numbers runs from one to the natural-number floor of the cutoff.",
+      "dependencies": "Mathlib supplies the natural-number floor and the closed finite interval on natural numbers.",
+      "hypotheses": "The real cutoff is at least the stated positive threshold, so its ordinary floor is a natural number.",
+      "nonvacuity": "The interval contains one even at the smallest admissible cutoff.",
+      "quantifiers": "At each admissible real cutoff, the sum ranges over all positive integers at most that cutoff.",
+      "scope_and_credit": "The index condition is Sun’s summation convention on page nine specialized to a positive real cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at one is negative one. Terms at positive multiples of three are zero regardless of their parity sign.",
+      "clause": "weighted-summand",
+      "conclusion": "The finite integer sum is precisely Sun’s specialized sum. Each term has the same exponent and character weight as in the paper.",
+      "definitions": "Lean multiplies the parity sign by the character value at the same index and sums these integer products.",
+      "dependencies": "The sum uses Mathlib’s finite interval and finite sum, the arithmetic factor count, integer powers, and the locally defined character.",
+      "hypotheses": "The upper endpoint is the floor of the real cutoff and the character numerator is fixed to negative three.",
+      "nonvacuity": "The summation interval has a term at one for every admitted cutoff, and the interval grows without an imposed upper cutoff.",
+      "quantifiers": "The formula determines one sum for each admitted cutoff and one product for each index in that sum.",
+      "scope_and_credit": "The expression specializes the displayed general definition of the weighted sum in Sun’s conjecture on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself lies in the admitted domain and cutoffs immediately above it remain included.",
+      "clause": "inclusive-real-cutoff",
+      "conclusion": "Every real cutoff satisfying the guard is required to satisfy the strict inequality on its weighted sum.",
+      "definitions": "The literal threshold is read as a real number and the finite sum depends on the cutoff only through its floor.",
+      "dependencies": "Mathlib’s real order and the real interpretation of the integer numeral express the original threshold.",
+      "hypotheses": "The lower bound is inclusive and the formula places no upper bound on the real cutoff.",
+      "nonvacuity": "The threshold itself witnesses that the antecedent can be satisfied.",
+      "quantifiers": "The binder ranges over every real cutoff, with the inequality as the antecedent of the implication.",
+      "scope_and_credit": "The threshold is the one Sun writes for discriminant negative three on page nine of the thirteenth version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sum equal to zero at any admitted cutoff would violate the asserted inequality, including at the starting cutoff.",
+      "clause": "strict-positivity",
+      "conclusion": "The target states zero is strictly less than the sum, which expresses the paper’s strict greater-than direction.",
+      "definitions": "The left-hand side in the paper is the finite integer sum defined by the parity sign and the negative-three character.",
+      "dependencies": "Lean uses the strict order on integers and the sum of the explicitly specified integer terms.",
+      "hypotheses": "The same real cutoff bound and positive integer summation range apply at the point of comparison.",
+      "nonvacuity": "There are admissible cutoffs and the sum is defined at each of them, so strict positivity is a substantive requirement.",
+      "quantifiers": "The strict comparison is required for every real cutoff that satisfies the preceding guard.",
+      "scope_and_credit": "The inequality is Sun’s independently stated negative-three clause on page nine. The source presents it as a conjecture based on computation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e2df269dbcfb1e4370f19bd516f2d8128c82b64852e253ba60ccfea53d95b9f",
+  "repository": "lean4human/L4H-20261212-031945-6C43-SunKroneckerWeightedSumPositiveAtDiscriminantNegativeThree",
+  "reviewer_operation": "site-review-yoUSjiWvwbiL_kiRT318pX6dCrYxqTvL51GSxWMpt7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript states the entire negative-three clause of Sun’s Conjecture One dot Three. Page two gives the prime factor count with multiplicity. Pages eight and nine give the computational motivation, the general Kronecker-weighted sum and the separate cutoff and strict inequality for negative three. The six clauses account for the count, the character, the full index set, the product in the sum, the real cutoff and the strict direction. The other seven discriminants are separate assertions in the paper.",
+  "source_digest": "f932d899bbfcdb57076a518b70738f2b858d69c99f85d3f2b80389fc4f4ce370",
+  "target_id": "proposition"
+}
